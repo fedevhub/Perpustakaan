@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Peminjaman Buku</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Daftar Peminjaman Buku</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama Peminjam</th>
+        <th>Judul Buku</th>
+        <th>Tanggal Pinjam</th>
+        <th>Tanggal Kembali</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each peminjaman}}
+      <tr>
+        <td>{{index}}</td>
+        <td>{{nama}}</td>
+        <td>{{buku}}</td>
+        <td>{{tgl_pinjam}}</td>
+        <td>{{tgl_kembali}}</td>
+        <td>{{status}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</body>
+</html>

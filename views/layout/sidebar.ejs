@@ -1,0 +1,20 @@
+<aside class="sidebar">
+    <h1>Aplikasi Buku</h1>
+    <nav>
+        <% if (user.role === 'admin') { %>
+            <ul>
+                <li><a href="/buku">Daftar Buku</a></li>
+                <li><a href="/buku/tambah">Tambah Buku</a></li>
+                <li><a href="/peminjaman">Riwayat Peminjaman</a></li>
+            </ul>
+        <% } else if (user.role === 'pengguna') { %>
+            <ul>
+                <li><a href="/buku/pengguna">Daftar Buku Pengguna</a></li>
+                <li><a href="/peminjaman/pribadi">Daftar Peminjaman Pribadi</a></li>
+            </ul>
+        <% } %>
+    </nav>
+    <form action="/auth/logout" method="GET" class="logout-form">
+        <button type="submit">Logout</button>
+    </form>
+</aside>

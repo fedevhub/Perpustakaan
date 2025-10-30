@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku - Peminjaman</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="daftar-buku-body">
+    <%- include('layout/sidebar') %>
+
+    <div class="cart-container">
+        <% bukuList.forEach(buku => { %> 
+            <div class="cart-item">
+                <img src="/image/<%= buku.foto %>" alt="<%= buku.judul %>" width="100">
+                <div class="cart-item-info">
+                    <p><strong>Judul:</strong> <%= buku.judul %></p>
+                    <p><strong>Pengarang:</strong> <%= buku.pengarang %></p>
+                    <p><strong>Penerbit:</strong> <%= buku.penerbit %></p>
+                    <p><strong>Stok:</strong> <%= buku.stok %></p>
+                </div>
+
+                <% if (buku.stok > 0) { %>
+                    <a href="/peminjaman/pinjam/<%= buku._id %>" class="btn btn-primary" style="padding: 16px; font-size: 17px;">Pinjam</a>
+                <% } else { %>
+                    <button class="btn btn-secondary" disabled>Stok Habis</button>
+                <% } %>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>

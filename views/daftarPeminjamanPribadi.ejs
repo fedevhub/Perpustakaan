@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Peminjaman Pribadi</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="daftar-peminjam-pribadi-body">
+    <%- include('layout/sidebar') %>
+        <main class="peminjaman-pribadi-content">
+            <h2>Daftar Peminjaman Pribadi</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Peminjam</th>
+                        <th>Nama Buku</th>
+                        <th>Tanggal Pinjam</th>
+                        <th>Tanggal Kembali</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% peminjaman.forEach((peminjaman, index)=> { %>
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+                            <td>
+                                <%= peminjaman.user_id?.nama || '-' %>
+                            </td>
+                            <td>
+                                <%= peminjaman.nama_buku || '-' %>
+                            </td>
+                            <td>
+                                <%= peminjaman.tgl_pinjam || '-' %>
+                            </td>
+                            <td>
+                                <%= peminjaman.tgl_kembali || '-' %>
+                            </td>
+                            <td>
+                                <% if (peminjaman.status==='dipinjam' ) { %>
+                                    <a href="/peminjaman/kembalikan/<%= peminjaman._id %>"
+                                        class="btn btn-primary" style=" padding: 17.5px; text-align: center;">Kembalikan</a>
+                                    <% } else if (peminjaman.status==='dikembalikan' ) { %>
+                                        <span class="badge-dikembalikan">Sudah dikembalikan</span>
+                                        <% } %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </main>
+
+</body>
+
+</html>
